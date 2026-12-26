@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krish Chopda</title>
+<meta name="claude:search" content="Personal portfolio of Krish Chopda, a computer science student and chess player. Scrolling plays a real 1858 chess game on a 3D board inside a red velvet opera house, and each key move opens a project. Visitors solve the final mate in two themselves, then find work, experience and contact details.">
+<meta name="description" content="Krish Chopda builds software and plays chess. Scroll to play a famous game and see his work, one move at a time.">
+<meta property="og:title" content="Krish Chopda">
+<meta property="og:description" content="Software, played one chess move at a time. Can you find the winning move?">
+<meta property="og:image" content="https://krishchopda.github.io/preview.jpg">
+<meta property="og:url" content="https://krishchopda.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/bodoni-moda@5.3.1/files/bodoni-moda-latin-standard-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/files/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--velvet:#6d0c1a;--deep:#3a050d;--ivory:#fff4e4;--soft:#f6d3c6;--rose:#ff9d8f;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--velvet);color:var(--ivory);font:17px/1.55 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:600;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:.22em}button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%;height:auto;display:block}
+::selection{background:var(--rose);color:var(--deep)}:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:3px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:9px 20px;border-radius:99px;border:1.5px solid var(--ivory);background:none;font-weight:650;text-decoration:none;transition:background-color 160ms ease,color 160ms ease,transform 160ms var(--out)}
+.btn.on{background:var(--ivory);color:var(--deep)}.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:var(--rose);border-color:var(--rose);color:var(--deep)}}
+.row{display:flex;flex-wrap:wrap;gap:10px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;height:100vh;height:100lvh;background:radial-gradient(90% 70% at 62% 45%,#a31a2c,#6d0c1a 55%,#3a050d)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#3a050df7 0,#3a050dee 24%,#3a050d99 38%,#3a050d00 56%)}
+#stage.pick{cursor:pointer}
+#flat{position:absolute;right:6vw;top:14vh;width:min(46vw,72vh);aspect-ratio:1;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));font-size:min(4.4vw,7vh);line-height:1}
+#flat i{font-style:normal;display:grid;place-items:center;color:#1a0508;background:#f0d9c0}#flat i.d{background:#a8404a}#flat i.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
+nav{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:8px 26px;padding:14px max(4vw,16px) 26px;background:linear-gradient(#3a050dd9,#3a050d00);font-weight:600;transition:opacity 200ms ease}
+nav b{margin-right:auto;font:600 21px/1 "Bodoni Moda",Didot,serif}nav a{text-decoration:none;padding:9px 0}nav a:hover{text-decoration:underline}
+#sheet{position:fixed;z-index:3;right:max(2.4vw,16px);top:50%;transform:translateY(-50%);display:grid;gap:0;justify-items:end;transition:opacity 200ms ease}
+#sheet a{display:flex;align-items:center;gap:10px;min-height:34px;text-decoration:none;font-size:15px;font-weight:600;color:var(--soft)}
+#sheet a::after{content:"";width:16px;height:2px;background:currentColor;transition:width 250ms var(--out)}
+#sheet a span{opacity:0;transition:opacity 160ms ease;background:var(--deep);padding:2px 8px;border-radius:4px}
+#sheet a:hover span,#sheet a:focus-visible span,#sheet a[aria-current] span{opacity:1}#sheet a[aria-current]{color:var(--ivory)}#sheet a[aria-current]::after{width:34px;height:3px}
+.gone{opacity:0;pointer-events:none}
+main{position:relative;z-index:1;pointer-events:none}
+.stop{height:185vh;padding:0 max(4vw,16px)}.stop:last-child{height:100vh;height:100svh}
+.say{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:min(35vw,480px)}
+.say>*{pointer-events:auto}.say h2{font-size:clamp(42px,5vw,78px)}.say p{margin-top:18px;font-size:19px;line-height:1.5}
+.say .mv{font-size:17px;font-weight:650;color:var(--rose);margin:0 0 12px}.say .row{margin-top:26px}
+h1{font-size:clamp(64px,9.6vw,158px);line-height:.86;margin-left:-.04em}
+#hero .say{max-width:min(46vw,720px)}#hero p{max-width:30em}
+#cand .btn{min-width:84px;justify-content:center}#say{min-height:3.1em}
+@media(max-width:820px){
+ #stage::after{background:linear-gradient(0deg,#3a050d 0,#3a050df0 34%,#3a050d00 60%)}
+ .say,#hero .say{max-width:none;justify-content:flex-end;padding-bottom:max(26px,4svh)}.say p{font-size:17px;margin-top:12px}.say h2{font-size:clamp(36px,10.5vw,54px)}h1{font-size:clamp(60px,19vw,120px)}.say .row{margin-top:18px}
+ #sheet{display:none}#flat{right:8vw;width:84vw;top:11vh;font-size:10vw}nav a:not(:last-child){display:none}}
+@media(max-width:820px) and (max-height:700px){.say p{font-size:16px}.say h2{font-size:34px}}
+</style>
+<div id="stage" aria-hidden="true"></div>
+<nav aria-label="Main"><b>KC</b><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<div id="sheet" role="navigation" aria-label="Moves"></div>
+
+<main>
+  <section class="stop" id="hero" data-ply="0" data-name="Start"><div class="say">
+    <h1>Krish Chopda</h1>
+    <p>I build software and I play chess. Scroll to play one of the most famous games ever, a win at the Paris Opera in 1858. Each big move opens something I made.</p>
+    <div class="row"><a class="btn on" href="#knight">Make the first move</a><a class="btn" href="#work">Skip to my work</a></div></div></section>
+  <section class="stop" id="knight" data-ply="3" data-at="f3" data-name="Nf3, PollPing"><div class="say">
+    <p class="mv">2. Knight to f3</p><h2>PollPing</h2>
+    <p>A knight jumps over whatever is in the way. PollPing does the same when a class poll opens behind your other tabs, with a sound, a pop-up and a buzz on your phone. My NYU classmates use it.</p>
+    <div class="row"><a class="btn on" href="https://krishchopda.github.io/pollping/">Visit PollPing</a></div></div></section>
+  <section class="stop" id="bishop" data-ply="11" data-at="c4" data-name="Bc4, Sentinel"><div class="say">
+    <p class="mv">6. Bishop to c4</p><h2>Sentinel</h2>
+    <p>A bishop sees trouble from across the board. Sentinel is a trading simulator that spots risky behaviour and tells you exactly what you did. Its C++ engine handles about 12.5 million orders a second.</p>
+    <div class="row"><a class="btn on" href="https://github.com/krishchopda/sentinel">Read the code</a></div></div></section>
+  <section class="stop" id="queen" data-ply="13" data-at="b3" data-name="Qb3, ResQOps"><div class="say">
+    <p class="mv">7. Queen to b3</p><h2>ResQOps</h2>
+    <p>The queen attacks two things at once, and every second counts. ResQOps picks an ambulance and a hospital together, across 25 FDNY EMS stations and 9 NYC hospitals. I founded it and lead the engineering.</p>
+    <div class="row"><a class="btn on" href="https://github.com/krishchopda/RESQOPS-FRONTEND">Read the code</a></div></div></section>
+  <section class="stop" id="sacrifice" data-ply="21" data-at="b5" data-name="Bxb5+, Hidden Outage"><div class="say">
+    <p class="mv">11. Bishop takes b5, check</p><h2>Hidden Outage</h2>
+    <p>Morphy gave up a knight because he saw a weakness nobody else did. This playable 3D network has one too. Every check passes, but a single failure would take it down.</p>
+    <div class="row"><a class="btn on" href="https://krishchopda.github.io/hidden-outage/">Try to find it</a></div></div></section>
+  <section class="stop" id="castle" data-ply="23" data-at="c1" data-name="Castling, AI Toy Store"><div class="say">
+    <p class="mv">12. Castles queenside</p><h2>AI Toy Store</h2>
+    <p>Castling is the one move where two pieces work together. Seven AI agents research, source, market and bill for my online store, and I approve what goes live. It has made about $10,000 in sales.</p></div></section>
+  <section class="stop" id="rook" data-ply="25" data-at="d7" data-name="Rxd7, Data pipeline"><div class="say">
+    <p class="mv">13. Rook takes d7</p><h2>20 million rows</h2>
+    <p>A rook goes straight and fast. At the Databricks buildathon, my C++ and Rust pipeline turned 20 million messy events into exact tables. It placed 10th of about 800.</p>
+    <div class="row"><a class="btn on" href="https://github.com/krishchopda/shopping-sessions">Read the code</a></div></div></section>
+  <section class="stop" id="puzzle" data-ply="30" data-at="d7" data-name="Your move"><div class="say">
+    <p class="mv">Move 16</p><h2>Your move</h2>
+    <p>White wins in two from here, and only one move does it. Click a white piece and then a square, or pick below.</p>
+    <div class="row" id="cand"><button class="btn" data-m="b3b7">Qb7</button><button class="btn" data-m="d1d7">Rxd7</button><button class="btn" data-m="b3b8">Qb8+</button><button class="btn" data-m="b3e6">Qxe6+</button></div>
+    <p id="say" role="status"></p></div></section>
+  <section class="stop" id="mate" data-ply="33" data-at="d8" data-name="Rd8#, Checkmate"><div class="say">
+    <p class="mv">17. Rook to d8, checkmate</p><h2>He gave up his queen to win</h2>
+    <p>I’m an internationally rated player and finished 3rd in India’s Under-15 nationals. Chess is where I learned to look for the move that seems wrong and check it properly.</p>
+    <div class="row"><a class="btn on" href="#contact">Get in touch</a><a class="btn" href="#work">See all my work</a></div></div></section>
+</main>
+
+<style>
+#after{position:relative;z-index:2;background:var(--ivory);color:#2b0509}#after :focus-visible{outline-color:#a3142a}
+.band{padding:clamp(64px,9vw,130px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+#after h2{font-size:clamp(44px,6.4vw,92px)}#after h3{font-size:clamp(28px,2.8vw,40px);line-height:1.08}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 32px;margin-top:52px}
+.g article{grid-column:span 5}.g .big{grid-column:span 7}.g img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:6px;background:var(--velvet)}
+.g h3{margin-top:18px}.g p{margin-top:10px;max-width:56ch}.g .t{color:#7a3038;font-size:16px;font-weight:600}.g a{font-weight:650}
+.plain{grid-column:1/-1!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;border-top:2px solid #2b0509;padding-top:10px}
+#experience{background:var(--velvet);color:var(--ivory)}#experience :focus-visible{outline-color:var(--rose)}
+.x{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 48px;padding:28px 0;border-top:1px solid #ffffff40}.x:first-of-type{margin-top:48px}
+.x p{max-width:62ch}.x .w{color:var(--soft);margin-top:6px}
+#contact .c{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px 64px;align-items:end}#contact p{font-size:19px;max-width:48ch;margin-top:20px}#contact .row{margin-top:28px}
+#contact .btn{border-color:#2b0509}#contact .btn.on{background:#2b0509;color:var(--ivory)}#contact .btn:hover{background:#a3142a;border-color:#a3142a;color:#fff}
+footer{padding:0 max(4vw,16px) 30px;font-size:15px;color:#7a3038}footer .in{border-top:1px solid #2b050940;padding-top:16px}
+@media(max-width:820px){.g article,.g .big{grid-column:1/-1}.plain,.x,#contact .c{grid-template-columns:minmax(0,1fr)}.g{gap:44px 0}}
+</style>
+<div id="after">
+  <section id="work" class="band"><div class="in"><h2>The work, without the chess</h2>
+    <div class="g">
+      <article class="big"><img src="resqops.jpg" alt="ResQOps screen recommending an ambulance and hospital, with its reasoning" loading="lazy" width="1200" height="750"><h3>ResQOps</h3><p class="t">Founder and lead software engineer. React, FastAPI, PostgreSQL, Claude API</p><p>A real-time emergency dispatch platform, taken from idea to production in about four weeks. It ranks units by real travel time, and its assistant has to read live data before it writes, so it can’t invent a unit. <a href="https://github.com/krishchopda/RESQOPS-FRONTEND">Code</a></p></article>
+      <article><img src="hidden-outage.jpg" alt="Hidden Outage: a 3D model of a network on a yellow background" loading="lazy" width="1200" height="750"><h3>Hidden Outage</h3><p class="t">JavaScript, three.js</p><p>A network you can break in the browser. Real routing and firewall rules decide what happens. <a href="https://krishchopda.github.io/hidden-outage/">Play it</a> or <a href="https://github.com/krishchopda/hidden-outage">read the code</a>.</p></article>
+      <article><img src="sentinel.jpg" alt="Sentinel phone app showing an order book and a risk screen" loading="lazy" width="1200" height="750"><h3>Sentinel</h3><p class="t">C++20, Python, React Native</p><p>A matching engine, per-account profit and loss, and a mobile app. Checked 161,000 times against a simpler version. <a href="https://github.com/krishchopda/sentinel">Code</a></p></article>
+      <article class="big"><img src="pollping.jpg" alt="PollPing alert appearing over lecture notes and on a phone" loading="lazy" width="1200" height="750"><h3>PollPing</h3><p class="t">Chrome extension and website</p><p>Watches your class’s poll page and alerts you once when a poll opens. It never answers for you. <a href="https://krishchopda.github.io/pollping/">Visit the site</a></p></article>
+      <article class="plain"><div><h3>AI Toy Store</h3><p class="t">Python, Claude API</p><p>Seven agents run an online store and I approve their work from a dashboard. About $10,000 in sales.</p></div><div><h3>Shopping Sessions</h3><p class="t">C++, Rust, Python</p><p>20 million events into exact tables, in 59% less time than the first version, and 10th of about 800 at the Databricks buildathon. <a href="https://github.com/krishchopda/shopping-sessions">Code</a></p></div></article>
+    </div></div></section>
+  <section id="experience" class="band"><div class="in"><h2>Experience</h2>
+    <div class="x"><div><h3>Parc Robotics</h3><p class="w">Automation engineering intern, summer 2024</p></div><p>Traced faults across mechanical, electrical and software systems on assembly stations used for BMW and Yamaha. Cut commissioning time by 4 days and cycle faults by 3%.</p></div>
+    <div class="x"><div><h3>NYU Tandon</h3><p class="w">Student assistant, 2025 to 2026</p></div><p>Took 5 hours a week of manual work out of the office’s record-keeping, and fixed classroom computers across departments.</p></div>
+    <div class="x"><div><h3>NYU robotics team</h3><p class="w">Team member</p></div><p>Robot control in Python and C++, with ROS 2, computer vision and sensor data.</p></div>
+    <div class="x"><div><h3>Rishabh Instruments</h3><p class="w">AI automation intern, summer 2022</p></div><p>Developed robotic arm control with ladder logic and helped build assembly lines for BMW and Yamaha.</p></div>
+    <div class="x"><div><h3>Away from code</h3></div><p>Part-time chess tutor. Elected Boarding Captain for about 200 students. Founding member of Sharaan, an animal rescue NGO in India.</p></div>
+  </div></section>
+  <section id="contact" class="band"><div class="in c"><div><h2>Your move</h2>
+    <p>I’m a computer science student at NYU Tandon, graduating in May 2028, and I’m looking for a summer 2027 internship.</p>
+    <div class="row"><button class="btn on" id="copy">Copy my email</button><a class="btn" href="https://www.linkedin.com/in/krishchopda/">LinkedIn</a><a class="btn" href="https://github.com/krishchopda">GitHub</a></div>
+    <p style="user-select:all;font-weight:650">krishchopda@gmail.com</p></div>
+    <p>Python, TypeScript, JavaScript, C++, Rust, Java and SQL. React, FastAPI, PostgreSQL and the Claude API.</p></div></section>
+  <footer><div class="in">The game is Paul Morphy against the Duke of Brunswick and Count Isouard, Paris, 1858. Every move shown is real.</div></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)');
+const G={"moves":[["e4","e2e4"],["e5","e7e5"],["Nf3","g1f3"],["d6","d7d6"],["d4","d2d4"],["Bg4","c8g4"],["dxe5","d4e5"],["Bxf3","g4f3"],["Qxf3","d1f3"],["dxe5","d6e5"],["Bc4","f1c4"],["Nf6","g8f6"],["Qb3","f3b3"],["Qe7","d8e7"],["Nc3","b1c3"],["c6","c7c6"],["Bg5","c1g5"],["b5","b7b5"],["Nxb5","c3b5"],["cxb5","c6b5"],["Bxb5+","c4b5"],["Nbd7","b8d7"],["O-O-O","e1c1"],["Rd8","a8d8"],["Rxd7","d1d7"],["Rxd7","d8d7"],["Rd1","h1d1"],["Qe6","e7e6"],["Bxd7+","b5d7"],["Nxd7","f6d7"],["Qb8+","b3b8"],["Nxb8","d7b8"],["Rd8#","d1d8"]],"legal":{"g5d8":"Bd8","g5e7":"Be7","g5h6":"Bh6","g5f6":"Bf6","g5h4":"Bh4","g5f4":"Bf4","g5e3":"Be3","g5d2":"Bd2","b3b8":"Qb8+","b3b7":"Qb7","b3e6":"Qxe6+","b3b6":"Qb6","b3d5":"Qd5","b3b5":"Qb5","b3c4":"Qc4","b3b4":"Qb4","b3a4":"Qa4","b3h3":"Qh3","b3g3":"Qg3","b3f3":"Qf3","b3e3":"Qe3","b3d3":"Qd3","b3c3":"Qc3","b3a3":"Qa3","d1d7":"Rxd7","d1d6":"Rd6","d1d5":"Rd5","d1d4":"Rd4","d1d3":"Rd3","d1d2":"Rd2","d1h1":"Rh1","d1g1":"Rg1","d1f1":"Rf1","d1e1":"Re1","c1d2":"Kd2","c1b1":"Kb1","h2h3":"h3","g2g3":"g3","f2f3":"f3","c2c3":"c3","a2a3":"a3","h2h4":"h4","g2g4":"g4","f2f4":"f4","c2c4":"c4","a2a4":"a4"}},MOVES=G.moves,LEGAL=G.legal;
+/* ---------- replay the game into positions ---------- */
+const F='abcdefgh',P=[],START={a:'r',b:'n',c:'b',d:'q',e:'k',f:'b',g:'n',h:'r'};
+for(const f of F)P.push({t:START[f],w:1,s:f+1},{t:'p',w:1,s:f+2},{t:START[f],w:0,s:f+8},{t:'p',w:0,s:f+7});
+const POS=[P.map(p=>p.s)],ANIM=[];let lostW=0,lostB=0;
+for(const [san,m] of MOVES){const cur=[...POS.at(-1)],a=m.slice(0,2),b=m.slice(2),i=cur.indexOf(a),c=cur.indexOf(b),mv=[i];
+  if(c>=0)cur[c]=P[c].w?'W'+lostW++:'B'+lostB++;cur[i]=b;
+  if(san==='O-O-O'){const r=cur.indexOf('a1');cur[r]='d1';mv.push(r)}
+  POS.push(cur);ANIM.push({mv,cap:c,hop:P[i].t==='n'})}
+const xy=s=>{if(F.includes(s[0]))return[F.indexOf(s[0])-3.5,4.5-s[1]];const n=+s.slice(1),w=s[0]==='W';return[(w?-5.1:5.1)+(w?-1:1)*Math.floor(n/8)*.8,(w?-1:1)*(3.4-(n%8)*.82)]};
+
+/* ---------- scroll position to game position ---------- */
+const stops=[...document.querySelectorAll('.stop')],plies=stops.map(s=>+s.dataset.ply),ease=t=>t*t*(3-2*t),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let tops=[],over=1e9;const measure=()=>{tops=stops.map(s=>s.offsetTop);over=$('#after').offsetTop};
+function where(){const y=scrollY,h=innerHeight;let k=0;while(k<tops.length-1&&y>=tops[k+1])k++;if(k===tops.length-1)return{k,u:0};const L=tops[k+1]-tops[k];return{k,u:clamp((y-tops[k]-L*.3)/(L*.66),0,1)}}
+$('#sheet').innerHTML=stops.map(s=>`<a href="#${s.id}"><span>${s.dataset.name}</span></a>`).join('');const marks=[...$('#sheet').children];
+let near=-1;function chrome(w){const n=w.u>.5?w.k+1:w.k;if(n!==near){marks[near]?.removeAttribute('aria-current');marks[n]?.setAttribute('aria-current','step');near=n}
+  const g=scrollY>over-innerHeight*.12;document.querySelector('nav').classList.toggle('gone',g);$('#sheet').classList.toggle('gone',scrollY>over-innerHeight*.6)}
+
+/* ---------- the puzzle ---------- */
+let from=null,wrong=null;const PZ=stops.findIndex(s=>s.id==='puzzle'),live=()=>{const w=where();return w.k===PZ&&w.u<.04};
+const HINT={b3b7:'Qb7 threatens a lot, but Black gets a move to breathe. Look for a check.',d1d7:'Rxd7 wins a piece, but the king slips away. Look for a check.',b3e6:'Trading queens is safe, and slower. You need mate in two.'};
+function attempt(m){const say=$('#say');from=null;if(m==='b3b8'){say.textContent='That’s it. The knight has to take the queen, and the rook does the rest.';setTimeout(()=>$('#mate').scrollIntoView(),still.matches?0:1100)}
+  else{say.textContent=HINT[m]||`${LEGAL[m]} is legal, but it doesn’t force mate in two. Look for a check.`;wrong={m,t:0}}wake()}
+$('#cand').onclick=e=>{const b=e.target.closest('button');if(b)attempt(b.dataset.m)};
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('krishchopda@gmail.com');b.textContent='Email copied'}catch{b.textContent='Select it below'}setTimeout(()=>b.textContent='Copy my email',2200)};
+let wake=()=>{};
+
+/* ---------- flat board, when 3D isn't available ---------- */
+function flat(){const b=document.createElement('div');b.id='flat';$('#stage').append(b);const Gl={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};let shown=-1;
+  wake=()=>{const w=where();chrome(w);const p=Math.round(plies[w.k]+(w.u?(plies[w.k+1]-plies[w.k])*ease(w.u):0));if(p===shown)return;shown=p;
+    b.innerHTML=[...Array(64)].map((_,i)=>{const s=F[i%8]+(8-(i>>3)),n=POS[p].indexOf(s);return`<i class="${(i%8+(i>>3))%2?'d':''} ${n>=0&&P[n].w?'w':''}">${n>=0?Gl[P[n].t]+'\uFE0E':''}</i>`}).join('')};
+  addEventListener('scroll',wake,{passive:true})}
+
+/* ---------- 3D ---------- */
+function three(){
+  const T=THREE;T.ColorManagement.legacyMode=false;const el=$('#stage'),R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});el.prepend(R.domElement);
+  R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.02;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  const S=new T.Scene();S.background=new T.Color(0x4a0711);S.fog=new T.Fog(0x4a0711,17,46);
+  const V=(x,y,z)=>new T.Vector3(x,y,z),mesh=(g,m,p,cast=true)=>{const o=new T.Mesh(g,m);if(p)o.position.set(...p);o.castShadow=cast;o.receiveShadow=true;return o};
+  /* reflections: a small dark room with a few bright panels */
+  {const room=new T.Scene(),box=new T.BoxGeometry(1,1,1),add=(c,i,p,s)=>{const m=new T.Mesh(box,new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(...p);m.scale.set(...s);room.add(m)};
+   add(0x5a0d18,.6,[0,0,0],[30,18,30]);add(0xfff0dc,9,[-6,8,5],[7,.2,5]);add(0xffd9c4,5,[11,4,2],[.2,5,8]);add(0xff9a86,3,[-12,3,-6],[.2,6,5]);add(0xffffff,6,[3,6,-12],[8,2.4,.2]);
+   const g=new T.PMREMGenerator(R);S.environment=g.fromScene(room,.03).texture}
+  const std=(c,r,m=0,e=.8)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,envMapIntensity:e});
+  const white=new T.MeshPhysicalMaterial({color:0xf3e2c8,roughness:.34,clearcoat:.55,clearcoatRoughness:.25,envMapIntensity:.62}),black=new T.MeshPhysicalMaterial({color:0x1c0a0c,roughness:.28,clearcoat:.8,clearcoatRoughness:.18,envMapIntensity:1.25});
+
+  /* stage, curtain, board */
+  const wood=std(0x2a0a0c,.55,0,.5),floor=mesh(new T.CircleGeometry(40,64),wood,[0,-.78,0],false);floor.rotation.x=-Math.PI/2;S.add(floor);
+  {const g=new T.CylinderGeometry(25,25,30,720,24,true),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=Math.atan2(p.getZ(i),p.getX(i)),y=p.getY(i),k=1+(Math.sin(a*92)+.45*Math.sin(a*37+1.3+y*.04))*.021*(1-.25*(y+15)/30);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k)}g.computeVertexNormals();
+   const c=new T.Mesh(g,new T.MeshStandardMaterial({color:0xb0122a,roughness:.62,envMapIntensity:.35,side:T.BackSide,fog:false}));c.position.y=13;S.add(c);
+   for(const a of [-2.5,-1.2,0,1.2,2.5]){const l=new T.PointLight(0xff8a70,1.35,19,1.4);l.position.set(Math.sin(a)*20,1.2,-Math.cos(a)*20);S.add(l)}}
+  const B=new T.Group();S.add(B);const li=std(0xd9b796,.4,0,.55),dk=std(0x5e0d1a,.36,0,.7),sq=new T.BoxGeometry(1,.14,1),tiles=[];
+  for(let f=0;f<8;f++)for(let r=0;r<8;r++){const o=mesh(sq,(f+r)%2?li:dk,[f-3.5,-.07,3.5-r],false);o.userData.s=F[f]+(r+1);B.add(o);tiles.push(o)}
+  const rim=std(0x2c0a0d,.3,0,1);for(const [w,d,x,z] of [[9.2,.6,0,4.3],[9.2,.6,0,-4.3],[.6,8,4.3,0],[.6,8,-4.3,0]])B.add(mesh(new T.BoxGeometry(w,.3,d),rim,[x,-.11,z]));
+  B.add(mesh(new T.BoxGeometry(9.2,.4,9.2),rim,[0,-.36,0]));B.add(mesh(new T.CylinderGeometry(6.9,7.1,.24,96),std(0x3d0c12,.5),[0,-.66,0]));
+
+  /* pieces */
+  const turn=a=>new T.LatheGeometry(a.map(([r,y])=>new T.Vector2(r,y)),56),base=[[0,0],[.37,0],[.385,.05],[.37,.1],[.31,.14],[.315,.18],[.27,.22]];
+  const geo={p:[turn([...base,[.17,.32],[.125,.48],[.115,.58],[.2,.62],[.2,.655],[.11,.69]]),[new T.SphereGeometry(.185,32,24),[0,.82,0]]],
+    r:[turn([...base,[.22,.32],[.19,.5],[.185,.72],[.25,.79],[.275,.83],[.275,1.0],[.2,1.0],[.2,.93],[0,.93]]),...[...Array(6)].map((_,i)=>[new T.BoxGeometry(.115,.12,.1),[Math.cos(i*Math.PI/3)*.232,1.05,Math.sin(i*Math.PI/3)*.232],[0,-i*Math.PI/3+Math.PI/2,0]])],
+    b:[turn([...base,[.18,.36],[.125,.58],[.115,.78],[.21,.83],[.21,.87],[.12,.91],[.17,1.0],[.185,1.1],[.15,1.23],[.07,1.34],[0,1.37]]),[new T.SphereGeometry(.058,20,14),[0,1.41,0]]],
+    q:[turn([...base,[.2,.38],[.135,.64],[.12,.95],[.23,1.0],[.235,1.04],[.14,1.09],[.17,1.24],[.255,1.42],[.2,1.42],[0,1.35]]),[new T.SphereGeometry(.09,24,16),[0,1.49,0]],...[...Array(9)].map((_,i)=>[new T.SphereGeometry(.042,14,10),[Math.cos(i*.698)*.232,1.445,Math.sin(i*.698)*.232]])],
+    k:[turn([...base,[.21,.4],[.145,.68],[.13,1.02],[.24,1.07],[.245,1.11],[.15,1.16],[.18,1.3],[.235,1.48],[.21,1.53],[.08,1.6],[0,1.61]]),[new T.BoxGeometry(.075,.27,.07),[0,1.73,0]],[new T.BoxGeometry(.2,.075,.07),[0,1.75,0]]]};
+  {const s=new T.Shape();s.moveTo(-.25,.2);s.bezierCurveTo(-.3,.5,-.24,.78,-.13,1.0);s.bezierCurveTo(-.09,1.1,-.06,1.16,-.05,1.27);s.lineTo(.03,1.17);s.bezierCurveTo(.13,1.13,.19,1.04,.23,.95);s.bezierCurveTo(.29,.86,.37,.79,.385,.71);s.bezierCurveTo(.39,.63,.31,.59,.25,.63);s.bezierCurveTo(.18,.69,.12,.69,.06,.7);s.bezierCurveTo(.09,.58,.24,.46,.25,.2);s.closePath();
+   const g=new T.ExtrudeGeometry(s,{depth:.17,bevelEnabled:true,bevelThickness:.075,bevelSize:.045,bevelSegments:6,curveSegments:18});g.translate(-.01,0,-.085);geo.n=[turn([...base,[.25,.24],[0,.24]]),[g,[0,0,0]],[new T.SphereGeometry(.03,12,10),[.12,.98,.14]],[new T.SphereGeometry(.03,12,10),[.12,.98,-.14]]]}
+  const eye=std(0x5c0c18,.4),men=P.map((p,i)=>{const g=new T.Group(),[l,...rest]=geo[p.t],m=p.w?white:black;g.add(mesh(l,m));rest.forEach(([q,pos,rot],j)=>{const o=mesh(q,p.t==='n'&&j?eye:m,pos);if(rot)o.rotation.set(...rot);g.add(o)});if(p.t==='n')g.rotation.y=p.w?Math.PI/2-.35:-Math.PI/2-.35;if(p.t==='b')g.rotation.y=.6;g.userData.i=i;S.add(g);return g});
+
+  /* light: one spotlight that leans towards the pointer */
+  S.add(new T.HemisphereLight(0xffe2d2,0x5a0a16,.42));const spot=new T.SpotLight(0xfff0dc,2.5,44,.52,.75,1);spot.position.set(-5,15,6);spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-.0004;spot.shadow.normalBias=.025;spot.shadow.radius=4;spot.shadow.camera.near=6;spot.shadow.camera.far=30;S.add(spot,spot.target);
+  const back=new T.DirectionalLight(0xff8f80,.75);back.position.set(6,6,-10);S.add(back);
+  const ring=mesh(new T.RingGeometry(.4,.47,48),new T.MeshBasicMaterial({color:0xff9d8f,transparent:true}),[0,.012,0],false);ring.rotation.x=-Math.PI/2;ring.receiveShadow=false;S.add(ring);
+  const dots=[...Array(28)].map(()=>{const o=mesh(new T.CircleGeometry(.13,24),new T.MeshBasicMaterial({color:0xff9d8f}),[0,.014,0],false);o.rotation.x=-Math.PI/2;o.visible=false;S.add(o);return o});
+  /* roses for the winner */
+  const NP=240,petal=new T.InstancedMesh(new T.CircleGeometry(.12,7),new T.MeshStandardMaterial({color:0xff6f74,roughness:.7,side:T.DoubleSide,envMapIntensity:.6}),NP),pd=[...Array(NP)].map((_,i)=>{const r=n=>{const x=Math.sin(i*127.1+n*311.7)*43758.5453;return x-Math.floor(x)};return{x:(r(1)-.5)*13,z:(r(2)-.5)*13,h:r(3)*11,v:.7+r(4)*.7,a:r(5)*6.3,s:.7+r(6)*.8}});petal.visible=false;petal.castShadow=true;S.add(petal);const M=new T.Object3D();
+
+  /* a camera pose for each stop: angle, height, distance */
+  const pose=[[.62,.46,14.6],[.95,.24,5.6],[-.5,.42,7],[.55,.2,5.2],[-.75,.4,6.6],[.35,.5,7],[1.15,.3,6.4],[.0,.95,15.4],[2.62,.27,7.6]].map(([a,e,d],i)=>{const s=stops[i].dataset.at,[x,z]=s?xy(s):[0,0],k=i===0||i===7?0:.86;return{a,e,d,x:x*k,z:z*k,m:i===7?1.42:1}});
+  const cam=new T.PerspectiveCamera(36,1,.1,90);let W=1,H=1,wide=true;
+  function size(){const r=el.getBoundingClientRect();W=r.width;H=r.height;wide=W>820;R.setPixelRatio(Math.min(devicePixelRatio||1,wide?1.75:1.6));R.setSize(W,H,false);cam.aspect=W/H;measure();wake()}
+
+  const cur={m:1,p:0,a:.62,e:.5,d:15,x:0,z:0};let mx=0,my=0,lx=0,ly=0,first=true,last=0,raf=0,clock=0,hover=null;
+  function put(p){const n=Math.min(Math.floor(p+1e-6),32),t=clamp(p-n,0,1),A=ANIM[n],a=POS[n],b=POS[n+1];
+    for(let i=0;i<men.length;i++){let [x,z]=xy(a[i]),y=F.includes(a[i][0])?0:-.54;const o=men[i];o.rotation.x=0;o.rotation.z=0;
+      if(a[i]!==b[i]&&t>0){const [X,Z]=xy(b[i]),cap=i===A.cap,u=cap?ease(clamp((t-.45)/.55,0,1)):ease(clamp(t/.8,0,1));x+=(X-x)*u;z+=(Z-z)*u;const hop=Math.sin(u*Math.PI);
+        if(cap){y=y*(1-u)-.54*u+hop*1.9;o.rotation.z=hop*.9}else y=hop*(A.hop||A.mv[1]===i?1.35:A.cap>=0?.55:.28)}
+      o.position.set(x,y,z)}}
+  function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||.016);last=now;const w=where();chrome(w);if(scrollY>over+20)return;clock+=dt;
+    const k=w.k,u=ease(w.u),A=pose[k],Z=pose[Math.min(k+1,8)],q=first||still.matches?1:1-Math.exp(-dt*6.5),mix=(a,b)=>a+(b-a)*u;
+    const pt=k<8?plies[k]+(plies[k+1]-plies[k])*w.u:33,far=Math.sin(w.u*Math.PI)*(plies[Math.min(k+1,8)]-plies[k]>3?3.6:1.4);
+    const idle=still.matches?0:Math.sin(clock*.25)*.035;
+    for(const [n,v] of [['p',pt],['a',mix(A.a,Z.a)+idle],['e',mix(A.e,Z.e)+far*.05],['d',mix(A.d,Z.d)+far],['x',mix(A.x,Z.x)],['z',mix(A.z,Z.z)],['m',mix(A.m,Z.m)]])cur[n]+=(v-cur[n])*q;first=false;
+    if(Math.abs(pt-cur.p)<.002)cur.p=pt;put(cur.p);
+    lx+=(mx-lx)*(1-Math.exp(-dt*4));ly+=(my-ly)*(1-Math.exp(-dt*4));if(still.matches)lx=ly=0;
+    const d=cur.d*(wide?1:cur.m*clamp(1.12/cam.aspect*.62,1,1.5)),a=cur.a+lx*.1,e=cur.e-ly*.05;
+    cam.position.set(cur.x+Math.sin(a)*Math.cos(e)*d,.55+Math.sin(e)*d,cur.z+Math.cos(a)*Math.cos(e)*d);cam.lookAt(cur.x,.55,cur.z);S.fog.near=d+5;S.fog.far=d+36;cam.setViewOffset(W,H,wide?-W*.19:0,wide?0:H*.2,W,H);
+    spot.target.position.set(cur.x*.75+lx*2.4,0,cur.z*.75+ly*2.4);
+    const at=stops[w.u>.5?Math.min(k+1,8):k].dataset.at,settled=w.u<.02||w.u>.98;ring.visible=!!at&&settled&&Math.abs(cur.p-pt)<.06&&!live()||!!from;const rs=from||at;if(rs){const [x,z]=xy(rs);ring.position.set(x,.012,z)}
+    /* puzzle: selection, tried move */
+    const on=live();dots.forEach(o=>o.visible=false);if(!on){from=null;wrong=null}
+    if(on&&from)Object.keys(LEGAL).filter(m=>m.startsWith(from)).forEach((m,i)=>{const [x,z]=xy(m.slice(2));dots[i].position.set(x,.014,z);dots[i].visible=true});
+    if(on&&wrong){wrong.t+=dt/1.5;const i=POS[30].indexOf(wrong.m.slice(0,2)),s=still.matches?0:Math.sin(clamp(wrong.t,0,1)*Math.PI)**.6,[x,z]=xy(wrong.m.slice(0,2)),[X,Zz]=xy(wrong.m.slice(2));men[i].position.set(x+(X-x)*s,.3*s,z+(Zz-z)*s);if(wrong.t>=1)wrong=null}
+    if(on&&hover&&!wrong){const i=POS[30].indexOf(hover);men[i].position.y=.16}
+    /* finale */
+    const win=clamp((cur.p-32.6)/.4,0,1);{const i=P.findIndex(p=>!p.w&&p.t==='k');men[i].rotation.x=ease(clamp((win-.3)/.7,0,1))*1.42;if(win>.3)men[i].position.y=ease(clamp((win-.3)/.7,0,1))*.3}
+    petal.visible=win>0;if(win>0)for(let i=0;i<NP;i++){const c=pd[i],T0=still.matches?2:clock,y=still.matches?(c.h<6?.02:c.h-5):(c.h+400-T0*c.v)%11-.6;M.position.set(c.x+Math.sin(T0*.8+c.a)*.4,Math.max(y,.02),c.z+Math.cos(T0*.7+c.a)*.4);const land=y<.03;M.rotation.set(land?-Math.PI/2:T0*c.v+c.a,land?0:T0*.6+c.a,0);M.scale.setScalar(M.position.distanceTo(cam.position)<3.4?0:c.s*win*(y<-.4?(y+.6)*5:1));M.updateMatrix();petal.setMatrixAt(i,M.matrix)}petal.instanceMatrix.needsUpdate=true;
+    R.render(S,cam);if(!document.hidden&&(!still.matches||wrong||Math.abs(cur.p-pt)>.002))wake()}
+  wake=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+  /* pointer */
+  const ray=new T.Raycaster(),v2=new T.Vector2();
+  const hit=e=>{v2.set(e.clientX/W*2-1,1-e.clientY/H*2);ray.setFromCamera(v2,cam);const o=ray.intersectObjects([...men,...tiles],true)[0]?.object;if(!o)return null;if(o.userData.s)return o.userData.s;let g=o;while(g&&g.userData.i===undefined)g=g.parent;return g?POS[30][g.userData.i]:null};
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/W*2-1;my=e.clientY/H*2-1;if(live()&&e.target.closest('#stage')){const s=hit(e);hover=s&&LEGAL&&Object.keys(LEGAL).some(m=>m.startsWith(s))&&s!==from?s:null;el.classList.toggle('pick',!!hover||!!from&&!!LEGAL[from+s])}else{hover=null;el.classList.remove('pick')}wake()},{passive:true});
+  el.addEventListener('click',e=>{if(!live())return;const s=hit(e);if(!s)return;if(from&&LEGAL[from+s])attempt(from+s);else{from=Object.keys(LEGAL).some(m=>m.startsWith(s))&&s!==from?s:null;if(from)$('#say').textContent='Now pick a square.'}wake()});
+  addEventListener('scroll',wake,{passive:true});document.addEventListener('visibilitychange',wake);const ro=new ResizeObserver(size);ro.observe(el);ro.observe(document.body);size();
+  window.__c={cam,xy,V}}
+
+measure();let gl=false;try{const c=document.createElement('canvas');gl=!!window.THREE&&!!(c.getContext('webgl2')||c.getContext('webgl'))}catch{}
+if(gl&&!location.hash.includes('flat')){try{three()}catch(e){console.warn(e);$('#stage').replaceChildren();flat()}}else flat();
+addEventListener('resize',()=>{measure();wake()});wake();
+}
+</script>
+</body></html>
